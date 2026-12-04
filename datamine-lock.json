@@ -1,7 +1,7 @@
 {
   "repository": "gszabi99/War-Thunder-Datamine",
   "ref": "master",
-  "accepted_commit": "4268c8d",
+  "accepted_commit": "7e673f5a88e9c62a60e0cfabec08c3fa881763e6",
   "sources": [
     {
       "path": "aces.vromfs.bin_u/templates/nuclear_escalation/common.blkx",
@@ -150,7 +150,7 @@
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/templates/air_templates/nuclear_escalation_template.blkx",
-      "sha": "e92e9d399247c76d5ceb50de2ae46a0c174839c6",
+      "sha": "d4dbaacb087943761a5eabe455d2daf500648619",
       "used_for_generation": true
     },
     {
@@ -175,12 +175,12 @@
     },
     {
       "path": "lang.vromfs.bin_u/lang/units.csv",
-      "sha": "53a801fba4661a1a404cfcb35fec924cfd72b2ef",
+      "sha": "a43acf5f5dbc80bacf800d6c5d0a7af7ea3cb600",
       "used_for_generation": true
     },
     {
       "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
-      "sha": "f3eecd7c1d9ef80cf7f2ed2b636df58306793314",
+      "sha": "b99fb9b424be04eabaed62b23e379da1f25a63f8",
       "used_for_generation": true
     },
     {
