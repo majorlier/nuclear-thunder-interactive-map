@@ -1,0 +1,34 @@
+{
+  "source": "air_northern_islands.bin",
+  "source_sha256": "b5ec4131544467cafd4cb70ccb3ed12adb11568f9723caca1eb1f9a0e8a2bb28",
+  "stream": "HM2",
+  "width": 4096,
+  "height": 4096,
+  "cell_size_m": 64.0,
+  "origin_x_m": -131072.0,
+  "origin_z_m": -131072.0,
+  "world_bounds_m": [
+    -131072.0,
+    131072.0
+  ],
+  "world_bounds_z_m": [
+    -131072.0,
+    131072.0
+  ],
+  "water_level_m": 0.0,
+  "hm2_min_height_m": -335.0,
+  "hm2_height_range_m": 1536.0,
+  "actual_min_height_m": -180.0054473876953,
+  "actual_max_height_m": 1199.9921875,
+  "height_encoding": {
+    "format": "rg16",
+    "image": "northern_islands_height_16bit.webp",
+    "width": 4096,
+    "height": 4096,
+    "min_m": -181.0,
+    "step_m": 0.25,
+    "max_m": 1200.0
+  },
+  "raster_cell_size_m": 64.0,
+  "height_downsample": 1
+}
