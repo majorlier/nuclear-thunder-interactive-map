@@ -79,6 +79,14 @@
     {
       "id": "kamchatka_mirror",
       "label": "Kamchatka \u2014 swapped locations"
+    },
+    {
+      "id": "devmap",
+      "label": "Dev map"
+    },
+    {
+      "id": "devmap_mirror",
+      "label": "Dev map \u2014 swapped locations"
     }
   ]
 }

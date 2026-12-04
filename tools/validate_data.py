@@ -167,6 +167,11 @@ def main() -> int:
     mission_logic_kamchatka = load_json(root / "mission_logic_kamchatka.json")
     map_data_kamchatka_mirror = load_json(root / "map_data_kamchatka_mirror.json")
     mission_logic_kamchatka_mirror = load_json(root / "mission_logic_kamchatka_mirror.json")
+    # Upcoming dev-server map (a Kamchatka copy until its datamine arrives).
+    map_data_devmap = load_json(root / "map_data_devmap.json")
+    map_data_devmap_mirror = load_json(root / "map_data_devmap_mirror.json")
+    mission_logic_devmap = load_json(root / "mission_logic_devmap.json")
+    mission_logic_devmap_mirror = load_json(root / "mission_logic_devmap_mirror.json")
     road_network = load_json(root / "road_network.json")
     unit_specs = load_json(root / "unit_specs.json")
     html = (root / "index.html").read_text(encoding="utf-8")
@@ -199,8 +204,15 @@ def main() -> int:
     kamchatka_mirror_sites, kamchatka_mirror_units = validate_variant(
         "kamchatka_mirror", map_data_kamchatka_mirror, preset_ids, errors
     )
+    devmap_sites, devmap_units = validate_variant(
+        "devmap", map_data_devmap, preset_ids, errors
+    )
+    devmap_mirror_sites, devmap_mirror_units = validate_variant(
+        "devmap_mirror", map_data_devmap_mirror, preset_ids, errors
+    )
     expected_variants = {
         "standard", "mirror", "city", "city_mirror", "kamchatka", "kamchatka_mirror",
+        "devmap", "devmap_mirror",
     }
     actual_variants = {item.get("id") for item in presets_document.get("variants", [])}
     if actual_variants != expected_variants:
@@ -212,6 +224,7 @@ def main() -> int:
         ("Archipelago", standard_sites, mirror_sites),
         ("City", city_sites, city_mirror_sites),
         ("Kamchatka", kamchatka_sites, kamchatka_mirror_sites),
+        ("Dev map", devmap_sites, devmap_mirror_sites),
     ):
         if set(normal) != set(mirrored):
             errors.append(f"{label} normal and mirrored maps contain different site names")
@@ -233,6 +246,8 @@ def main() -> int:
         ("city_mirror", mission_logic_city_mirror),
         ("kamchatka", mission_logic_kamchatka),
         ("kamchatka_mirror", mission_logic_kamchatka_mirror),
+        ("devmap", mission_logic_devmap),
+        ("devmap_mirror", mission_logic_devmap_mirror),
     ):
         for site in logic.get("sites", []):
             if not valid_position(site.get("world_pos")):
@@ -252,6 +267,7 @@ def main() -> int:
         (
             standard_units | mirror_units | city_units | city_mirror_units
             | kamchatka_units | kamchatka_mirror_units
+            | devmap_units | devmap_mirror_units
         )
         - known_specs
     )
@@ -281,6 +297,10 @@ def main() -> int:
         'fetch("mission_logic_kamchatka.json")',
         'fetch("map_data_kamchatka_mirror.json")',
         'fetch("mission_logic_kamchatka_mirror.json")',
+        'fetch("map_data_devmap.json")',
+        'fetch("mission_logic_devmap.json")',
+        'fetch("map_data_devmap_mirror.json")',
+        'fetch("mission_logic_devmap_mirror.json")',
         'fetch("presets.json")',
     ):
         if required_fetch not in html:
@@ -293,8 +313,9 @@ def main() -> int:
     print(
         f"Checked {len(map_data)} standard, {len(map_data_mirror)} mirrored, "
         f"{len(map_data_city)} City, {len(map_data_city_mirror)} mirrored City, "
-        f"{len(map_data_kamchatka)} Kamchatka, and "
-        f"{len(map_data_kamchatka_mirror)} mirrored Kamchatka map objects, "
+        f"{len(map_data_kamchatka)} Kamchatka, "
+        f"{len(map_data_kamchatka_mirror)} mirrored Kamchatka, and "
+        f"{len(map_data_devmap) + len(map_data_devmap_mirror)} dev-map map objects, "
         f"{len(roads) if isinstance(roads, list) else 0} roads, and {len(unit_specs)} unit specs."
     )
     if errors:

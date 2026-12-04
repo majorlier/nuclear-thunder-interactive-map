@@ -700,6 +700,28 @@
 
         .map-selector input { margin: 0 4px 0 0; }
 
+        /* Maps that so far exist only on the dev server. */
+        .map-selector label.map-option-dev {
+            position: relative;
+            overflow: hidden;
+        }
+        .map-dev-ribbon {
+            position: absolute;
+            top: 6px;
+            right: -22px;
+            width: 72px;
+            transform: rotate(35deg);
+            background: #e53e3e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            line-height: 14px;
+            letter-spacing: 0.08em;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+            pointer-events: none;
+        }
+
         .scenario-select-row {
             display: flex;
             align-items: center;
@@ -1831,6 +1853,34 @@
             // terrain, and there are no flyovers to keep apart here.
             roadJoinIgnoresHeight: true,
             // From air_kamchatka.blkx: the same extent as South Eastern City.
+            mapCoord0: [-65536, -65536],
+            mapCoord1: [65536, 65536]
+        },
+        // Upcoming dev-server map. Until its datamine, map image and level
+        // data arrive it is a copy of Kamchatka: its own data files
+        // (map_data_devmap*.json, mission_logic_devmap*.json) and Kamchatka's
+        // image, terrain and roads. `dev` puts a DEV ribbon on its button.
+        devmap: {
+            id: "devmap",
+            label: "Dev map",
+            dev: true,
+            image: KAMCHATKA_MAP_IMAGE,
+            variants: ["devmap", "devmap_mirror"],
+            defaultVariant: "devmap",
+            mirroredVariant: "devmap_mirror",
+            supportsTeamSwap: true,
+            supportsTerrain: true,
+            terrainImage: KAMCHATKA_TERRAIN_HEIGHT_IMAGE,
+            terrainOverlay: KAMCHATKA_TOPOGRAPHIC_IMAGE,
+            terrainMeta: "generated/kamchatka_heightmap/kamchatka_height_meta.json",
+            terrainEncoding: { format: "rg16", min_m: -71, step_m: 0.25 },
+            terrainDisplayRange: [-70, 4255],
+            waterLevel: -5,
+            supportsRoads: true,
+            supportsNavmesh: false,
+            roadFile: "road_network_kamchatka.json",
+            minorRoadsAreTracks: true,
+            roadJoinIgnoresHeight: true,
             mapCoord0: [-65536, -65536],
             mapCoord1: [65536, 65536]
         }
@@ -3445,6 +3495,14 @@
                 activateMapVariant(activeMapDefinition().defaultVariant);
             });
             label.append(input, mapLabel(definition));
+            if (definition.dev) {
+                label.classList.add("map-option-dev");
+                const ribbon = document.createElement("span");
+                ribbon.className = "map-dev-ribbon";
+                ribbon.textContent = t("map.devRibbon");
+                ribbon.setAttribute("aria-hidden", "true");
+                label.append(ribbon);
+            }
             options.append(label);
         });
     }
@@ -6519,6 +6577,22 @@
             if (!response.ok) throw httpError("mission_logic_kamchatka_mirror.json", response);
             return response.json();
         }),
+        fetch("map_data_devmap.json").then(response => {
+            if (!response.ok) throw httpError("map_data_devmap.json", response);
+            return response.json();
+        }),
+        fetch("mission_logic_devmap.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_devmap.json", response);
+            return response.json();
+        }),
+        fetch("map_data_devmap_mirror.json").then(response => {
+            if (!response.ok) throw httpError("map_data_devmap_mirror.json", response);
+            return response.json();
+        }),
+        fetch("mission_logic_devmap_mirror.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_devmap_mirror.json", response);
+            return response.json();
+        }),
         fetch("presets.json").then(response => {
             if (!response.ok) throw httpError("presets.json", response);
             return response.json();
@@ -6558,6 +6632,10 @@
             kamchatkaLogicData,
             kamchatkaMirrorSiteData,
             kamchatkaMirrorLogicData,
+            devmapSiteData,
+            devmapLogicData,
+            devmapMirrorSiteData,
+            devmapMirrorLogicData,
             presetData,
             unitSpecs,
             unitDisplayNames,
@@ -6572,7 +6650,9 @@
                 city: citySiteData,
                 city_mirror: cityMirrorSiteData,
                 kamchatka: kamchatkaSiteData,
-                kamchatka_mirror: kamchatkaMirrorSiteData
+                kamchatka_mirror: kamchatkaMirrorSiteData,
+                devmap: devmapSiteData,
+                devmap_mirror: devmapMirrorSiteData
             };
             globalMissionLogicVariants = {
                 standard: standardLogicData,
@@ -6580,7 +6660,9 @@
                 city: cityLogicData,
                 city_mirror: cityMirrorLogicData,
                 kamchatka: kamchatkaLogicData,
-                kamchatka_mirror: kamchatkaMirrorLogicData
+                kamchatka_mirror: kamchatkaMirrorLogicData,
+                devmap: devmapLogicData,
+                devmap_mirror: devmapMirrorLogicData
             };
             globalPresetData = presetData;
             globalUnitSpecs = unitSpecs;
@@ -6593,7 +6675,8 @@
             globalRoadDataByMap = {
                 archipelago: roadData,
                 city: cityRoadData,
-                kamchatka: kamchatkaRoadData
+                kamchatka: kamchatkaRoadData,
+                devmap: kamchatkaRoadData
             };
             globalNavmeshDataByMap = {
                 city: cityNavmeshData

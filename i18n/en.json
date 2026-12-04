@@ -17,6 +17,8 @@
   "map.archipelago": "Archipelago",
   "map.city": "South Eastern City",
   "map.kamchatka": "Kamchatka",
+  "map.devmap": "Dev map",
+  "map.devRibbon": "DEV",
   "map.unavailable": "Terrain data is unavailable for this map",
 
   "variant.standard": "Standard locations",
@@ -25,6 +27,8 @@
   "variant.city_mirror": "South Eastern City — swapped locations",
   "variant.kamchatka": "Kamchatka",
   "variant.kamchatka_mirror": "Kamchatka — swapped locations",
+  "variant.devmap": "Dev map",
+  "variant.devmap_mirror": "Dev map — swapped locations",
 
   "scenario.label": "Scenario",
   "scenario.loading": "Loading scenarios…",
