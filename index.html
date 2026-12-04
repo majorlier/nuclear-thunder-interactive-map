@@ -1539,7 +1539,7 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.62.0.21-1"}'>Updated 2.62.0.21-1</span><br><span
+        data-i18n-args='{"version":"2.62.0.21-2"}'>Updated 2.62.0.21-2</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
 </div>
 
@@ -1563,7 +1563,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.62.0.21-1";
+    const APP_VERSION = "2.62.0.21-2";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.
@@ -1771,6 +1771,8 @@
     const KAMCHATKA_TOPOGRAPHIC_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_topography.webp");
     const KAMCHATKA_TERRAIN_HEIGHT_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_height_16bit.webp");
     const NORTHERN_ISLANDS_MAP_IMAGE = assetUrl("air_northern_islands_map.png");
+    const NORTHERN_ISLANDS_TOPOGRAPHIC_IMAGE = assetUrl("generated/northern_islands_heightmap/northern_islands_topography.webp");
+    const NORTHERN_ISLANDS_TERRAIN_HEIGHT_IMAGE = assetUrl("generated/northern_islands_heightmap/northern_islands_height_16bit.webp");
     const MAP_DEFINITIONS = {
         archipelago: {
             id: "archipelago",
@@ -1858,10 +1860,10 @@
             mapCoord1: [65536, 65536]
         },
         // Northern Islands, on the dev server since 2.62. `dev` puts a DEV
-        // ribbon on its button. Its tactical map, terrain and roads are not
-        // extracted yet: the image is a placeholder and terrain/roads are off.
-        // From air_northern_islands.blkx: a 262 km square like Archipelago,
-        // water_level 0.
+        // ribbon on its button. Terrain and roads come from the dev client's
+        // air_northern_islands.bin; its roads are all dirt cart tracks and it
+        // has no navigation mesh. From air_northern_islands.blkx: a 262 km
+        // square like Archipelago, water_level 0.
         northern_islands: {
             id: "northern_islands",
             label: "Northern Islands",
@@ -1871,10 +1873,17 @@
             defaultVariant: "northern_islands",
             mirroredVariant: "northern_islands_mirror",
             supportsTeamSwap: true,
-            supportsTerrain: false,
+            supportsTerrain: true,
+            terrainImage: NORTHERN_ISLANDS_TERRAIN_HEIGHT_IMAGE,
+            terrainOverlay: NORTHERN_ISLANDS_TOPOGRAPHIC_IMAGE,
+            terrainMeta: "generated/northern_islands_heightmap/northern_islands_height_meta.json",
+            terrainEncoding: { format: "rg16", min_m: -181, step_m: 0.25 },
+            terrainDisplayRange: [-180, 1200],
             waterLevel: 0,
-            supportsRoads: false,
+            supportsRoads: true,
             supportsNavmesh: false,
+            roadFile: "road_network_northern_islands.json",
+            minorRoadsAreTracks: true,
             mapCoord0: [-131072, -131072],
             mapCoord1: [131072, 131072]
         }
@@ -6541,6 +6550,10 @@
             if (!response.ok) throw httpError("road_network_kamchatka.json", response);
             return response.json();
         }),
+        fetch("road_network_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("road_network_northern_islands.json", response);
+            return response.json();
+        }),
         fetch("mission_logic.json").then(response => {
             if (!response.ok) throw httpError("mission_logic.json", response);
             return response.json();
@@ -6626,6 +6639,7 @@
             cityRoadData,
             cityNavmeshData,
             kamchatkaRoadData,
+            northernIslandsRoadData,
             standardLogicData,
             mirrorLogicData,
             citySiteData,
@@ -6679,7 +6693,8 @@
             globalRoadDataByMap = {
                 archipelago: roadData,
                 city: cityRoadData,
-                kamchatka: kamchatkaRoadData
+                kamchatka: kamchatkaRoadData,
+                northern_islands: northernIslandsRoadData
             };
             globalNavmeshDataByMap = {
                 city: cityNavmeshData
