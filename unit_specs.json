@@ -784,6 +784,23 @@
     "ai_target_priority_max_radius": null,
     "ai_engagement_range": null
   },
+  "us_ai_coastal_asm_hcds_harpoon": {
+    "unit_class": "us_ai_coastal_asm_hcds_harpoon",
+    "model": "hcds_harpoon",
+    "unit_type": "typeLightTank",
+    "on_radar_as": "mlrs",
+    "exp_class": "exp_tank",
+    "maximum_speed_kph": 75.0,
+    "target_channels": null,
+    "sensors": {},
+    "weapons": [],
+    "engagement_range": null,
+    "ai_gun_range": null,
+    "ai_attack_max_radius": 120000.0,
+    "ai_shell_max_radius": null,
+    "ai_target_priority_max_radius": null,
+    "ai_engagement_range": 120000.0
+  },
   "us_ai_mlrs_atacms_m270": {
     "unit_class": "us_ai_mlrs_atacms_m270",
     "model": "us_m_270_mlrs",
@@ -2041,6 +2058,40 @@
     "ai_target_priority_max_radius": null,
     "ai_engagement_range": null
   },
+  "ussr_ai_coastal_asm_3k60_bal": {
+    "unit_class": "ussr_ai_coastal_asm_3k60_bal",
+    "model": "bal",
+    "unit_type": "typeLightTank",
+    "on_radar_as": "mlrs",
+    "exp_class": "exp_tank",
+    "maximum_speed_kph": 75.0,
+    "target_channels": null,
+    "sensors": {},
+    "weapons": [],
+    "engagement_range": null,
+    "ai_gun_range": null,
+    "ai_attack_max_radius": 120000.0,
+    "ai_shell_max_radius": null,
+    "ai_target_priority_max_radius": null,
+    "ai_engagement_range": 120000.0
+  },
+  "ussr_ai_coastal_asm_4k51_rubezh": {
+    "unit_class": "ussr_ai_coastal_asm_4k51_rubezh",
+    "model": "rubezh",
+    "unit_type": "typeLightTank",
+    "on_radar_as": "mlrs",
+    "exp_class": "exp_tank",
+    "maximum_speed_kph": 75.0,
+    "target_channels": null,
+    "sensors": {},
+    "weapons": [],
+    "engagement_range": null,
+    "ai_gun_range": null,
+    "ai_attack_max_radius": 120000.0,
+    "ai_shell_max_radius": null,
+    "ai_target_priority_max_radius": null,
+    "ai_engagement_range": 120000.0
+  },
   "ussr_ai_mlrs_9a52_2_smerch": {
     "unit_class": "ussr_ai_mlrs_9a52_2_smerch",
     "model": "rszo_smerch",
@@ -2612,6 +2663,23 @@
     "ai_shell_max_radius": null,
     "ai_target_priority_max_radius": null,
     "ai_engagement_range": 2000.0
+  },
+  "ussr_btr_zd": {
+    "unit_class": "ussr_btr_zd",
+    "model": "btr_zd",
+    "unit_type": "typeSPAA",
+    "on_radar_as": null,
+    "exp_class": "exp_SPAA",
+    "maximum_speed_kph": 75.0,
+    "target_channels": null,
+    "sensors": {},
+    "weapons": [],
+    "engagement_range": null,
+    "ai_gun_range": null,
+    "ai_attack_max_radius": null,
+    "ai_shell_max_radius": null,
+    "ai_target_priority_max_radius": null,
+    "ai_engagement_range": null
   },
   "ussr_buk_m3_fcs": {
     "unit_class": "ussr_buk_m3_fcs",

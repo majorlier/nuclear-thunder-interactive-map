@@ -700,6 +700,28 @@
 
         .map-selector input { margin: 0 4px 0 0; }
 
+        /* Maps that so far exist only on the dev server. */
+        .map-selector label.map-option-dev {
+            position: relative;
+            overflow: hidden;
+        }
+        .map-dev-ribbon {
+            position: absolute;
+            top: 6px;
+            right: -22px;
+            width: 72px;
+            transform: rotate(35deg);
+            background: #e53e3e;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            line-height: 14px;
+            letter-spacing: 0.08em;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+            pointer-events: none;
+        }
+
         .scenario-select-row {
             display: flex;
             align-items: center;
@@ -1517,7 +1539,7 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.61.0.42-1"}'>Updated 2.61.0.42-1</span><br><span
+        data-i18n-args='{"version":"2.61.0.42-2"}'>Updated 2.61.0.42-2</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
 </div>
 
@@ -1541,7 +1563,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.61.0.42-1";
+    const APP_VERSION = "2.61.0.42-2";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.
@@ -1748,6 +1770,9 @@
     const KAMCHATKA_MAP_IMAGE = assetUrl("air_kamchatka_map.png");
     const KAMCHATKA_TOPOGRAPHIC_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_topography.webp");
     const KAMCHATKA_TERRAIN_HEIGHT_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_height_16bit.webp");
+    const NORTHERN_ISLANDS_MAP_IMAGE = assetUrl("air_northern_islands_map.png");
+    const NORTHERN_ISLANDS_TOPOGRAPHIC_IMAGE = assetUrl("generated/northern_islands_heightmap/northern_islands_topography.webp");
+    const NORTHERN_ISLANDS_TERRAIN_HEIGHT_IMAGE = assetUrl("generated/northern_islands_heightmap/northern_islands_height_16bit.webp");
     const MAP_DEFINITIONS = {
         archipelago: {
             id: "archipelago",
@@ -1833,6 +1858,34 @@
             // From air_kamchatka.blkx: the same extent as South Eastern City.
             mapCoord0: [-65536, -65536],
             mapCoord1: [65536, 65536]
+        },
+        // Northern Islands, on the dev server since 2.62. `dev` puts a DEV
+        // ribbon on its button. Terrain and roads come from the dev client's
+        // air_northern_islands.bin; its roads are all dirt cart tracks and it
+        // has no navigation mesh. From air_northern_islands.blkx: a 262 km
+        // square like Archipelago, water_level 0.
+        northern_islands: {
+            id: "northern_islands",
+            label: "Northern Islands",
+            dev: true,
+            image: NORTHERN_ISLANDS_MAP_IMAGE,
+            variants: ["northern_islands", "northern_islands_mirror"],
+            defaultVariant: "northern_islands",
+            mirroredVariant: "northern_islands_mirror",
+            supportsTeamSwap: true,
+            supportsTerrain: true,
+            terrainImage: NORTHERN_ISLANDS_TERRAIN_HEIGHT_IMAGE,
+            terrainOverlay: NORTHERN_ISLANDS_TOPOGRAPHIC_IMAGE,
+            terrainMeta: "generated/northern_islands_heightmap/northern_islands_height_meta.json",
+            terrainEncoding: { format: "rg16", min_m: -181, step_m: 0.25 },
+            terrainDisplayRange: [-180, 1200],
+            waterLevel: 0,
+            supportsRoads: true,
+            supportsNavmesh: false,
+            roadFile: "road_network_northern_islands.json",
+            minorRoadsAreTracks: true,
+            mapCoord0: [-131072, -131072],
+            mapCoord1: [131072, 131072]
         }
     };
 
@@ -3445,6 +3498,14 @@
                 activateMapVariant(activeMapDefinition().defaultVariant);
             });
             label.append(input, mapLabel(definition));
+            if (definition.dev) {
+                label.classList.add("map-option-dev");
+                const ribbon = document.createElement("span");
+                ribbon.className = "map-dev-ribbon";
+                ribbon.textContent = t("map.devRibbon");
+                ribbon.setAttribute("aria-hidden", "true");
+                label.append(ribbon);
+            }
             options.append(label);
         });
     }
@@ -3653,7 +3714,10 @@
             (
                 siteName.includes("tactical_missile") ||
                 siteName.includes("tbm") ||
-                siteName.includes("mlrs")
+                siteName.includes("mlrs") ||
+                // 2.62 coastal anti-ship batteries (launchers and escorts)
+                // until they get a layer of their own.
+                siteName.includes("coastal_battery")
             )
         ) return "strategic";
         if (siteName.includes("longrange_radar")) return "ewRadars";
@@ -5513,11 +5577,18 @@
         // era lookup depend on the active language.
         const preset = globalPresetData.presets?.find(item => item.id === presetId);
         const label = String(preset?.label || presetId || "").toLowerCase();
-        if (label.includes("1970") && label.includes("early")) return "1970_early";
-        if (label.includes("1970") && label.includes("late")) return "1970_late";
-        if (label.includes("1980")) return "1980";
-        if (label.includes("2018")) return "2018";
-        return null;
+        const year = (label.match(/\b(19\d\d|20\d\d)\b/) || [])[1];
+        if (!year) return null;
+        // "1980 Mid" -> 1980_mid; an era without its own convoy orders
+        // ("2018 2") falls back to the year's orders.
+        const phase = ["early", "mid", "late"].find(value => label.includes(value));
+        const convoys = globalMissionLogic?.convoys || {};
+        const known = new Set([
+            ...Object.keys(convoys.resource || {}),
+            ...Object.keys(convoys.armored || {})
+        ]);
+        const candidates = [phase ? `${year}_${phase}` : null, year].filter(Boolean);
+        return candidates.find(candidate => known.has(candidate)) || candidates[candidates.length - 1];
     }
 
     function convoyEntrySummary(entries) {
@@ -6479,6 +6550,10 @@
             if (!response.ok) throw httpError("road_network_kamchatka.json", response);
             return response.json();
         }),
+        fetch("road_network_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("road_network_northern_islands.json", response);
+            return response.json();
+        }),
         fetch("mission_logic.json").then(response => {
             if (!response.ok) throw httpError("mission_logic.json", response);
             return response.json();
@@ -6519,6 +6594,22 @@
             if (!response.ok) throw httpError("mission_logic_kamchatka_mirror.json", response);
             return response.json();
         }),
+        fetch("map_data_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("map_data_northern_islands.json", response);
+            return response.json();
+        }),
+        fetch("mission_logic_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_northern_islands.json", response);
+            return response.json();
+        }),
+        fetch("map_data_northern_islands_mirror.json").then(response => {
+            if (!response.ok) throw httpError("map_data_northern_islands_mirror.json", response);
+            return response.json();
+        }),
+        fetch("mission_logic_northern_islands_mirror.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_northern_islands_mirror.json", response);
+            return response.json();
+        }),
         fetch("presets.json").then(response => {
             if (!response.ok) throw httpError("presets.json", response);
             return response.json();
@@ -6548,6 +6639,7 @@
             cityRoadData,
             cityNavmeshData,
             kamchatkaRoadData,
+            northernIslandsRoadData,
             standardLogicData,
             mirrorLogicData,
             citySiteData,
@@ -6558,6 +6650,10 @@
             kamchatkaLogicData,
             kamchatkaMirrorSiteData,
             kamchatkaMirrorLogicData,
+            northernIslandsSiteData,
+            northernIslandsLogicData,
+            northernIslandsMirrorSiteData,
+            northernIslandsMirrorLogicData,
             presetData,
             unitSpecs,
             unitDisplayNames,
@@ -6572,7 +6668,9 @@
                 city: citySiteData,
                 city_mirror: cityMirrorSiteData,
                 kamchatka: kamchatkaSiteData,
-                kamchatka_mirror: kamchatkaMirrorSiteData
+                kamchatka_mirror: kamchatkaMirrorSiteData,
+                northern_islands: northernIslandsSiteData,
+                northern_islands_mirror: northernIslandsMirrorSiteData
             };
             globalMissionLogicVariants = {
                 standard: standardLogicData,
@@ -6580,7 +6678,9 @@
                 city: cityLogicData,
                 city_mirror: cityMirrorLogicData,
                 kamchatka: kamchatkaLogicData,
-                kamchatka_mirror: kamchatkaMirrorLogicData
+                kamchatka_mirror: kamchatkaMirrorLogicData,
+                northern_islands: northernIslandsLogicData,
+                northern_islands_mirror: northernIslandsMirrorLogicData
             };
             globalPresetData = presetData;
             globalUnitSpecs = unitSpecs;
@@ -6593,7 +6693,8 @@
             globalRoadDataByMap = {
                 archipelago: roadData,
                 city: cityRoadData,
-                kamchatka: kamchatkaRoadData
+                kamchatka: kamchatkaRoadData,
+                northern_islands: northernIslandsRoadData
             };
             globalNavmeshDataByMap = {
                 city: cityNavmeshData

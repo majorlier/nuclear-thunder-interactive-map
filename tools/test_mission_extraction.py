@@ -174,6 +174,10 @@ class MissionExtractionTests(unittest.TestCase):
             "t2_tactical_missile_spawn_area_03",
         )
         self.assertIsNone(launcher_spawn_area_name("t1_longrange_radar_01"))
+        self.assertEqual(
+            launcher_spawn_area_name("t2_coastal_battery_02_asm_04"),
+            "t2_coastal_battery_02__spawn",
+        )
 
     def test_respawn_timers_come_from_imports_and_need_their_area(self):
         mission, documents = self.ground_sets()

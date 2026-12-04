@@ -37,6 +37,18 @@
       "label": "Kamchatka — swapped locations",
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_kamchatka_mirror_nuclear_escalation_tdm.blkx",
       "name": "air_kamchatka_mirror_nuclear_escalation_tdm.blkx"
+    },
+    {
+      "id": "northern_islands",
+      "label": "Northern Islands",
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/northern_islands_nuclear_escalation_tdm.blkx",
+      "name": "northern_islands_nuclear_escalation_tdm.blkx"
+    },
+    {
+      "id": "northern_islands_mirror",
+      "label": "Northern Islands — swapped locations",
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/northern_islands_mirror_nuclear_escalation_tdm.blkx",
+      "name": "northern_islands_mirror_nuclear_escalation_tdm.blkx"
     }
   ],
   "generator_files": [
@@ -91,6 +103,14 @@
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/templates/units_sets/nuclear_escalation_ship_sets/nuclear_escalation_ships_2000.blkx",
       "name": "nuclear_escalation_ships_2000.blkx"
+    },
+    {
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/ecs_templates_rank_tables.blkx",
+      "name": "ecs_templates_rank_tables.blkx"
+    },
+    {
+      "path": "aces.vromfs.bin_u/templates/nuclear_escalation/coastal_asm.blkx",
+      "name": "coastal_asm.blkx"
     }
   ],
   "runtime_files": [
@@ -121,6 +141,10 @@
     {
       "path": "aces.vromfs.bin_u/wtlibs/templates/units.blkx",
       "name": "units.blkx"
+    },
+    {
+      "path": "game.vromfs.bin_u/game/es/nuclear_escalation_coastal.das",
+      "name": "nuclear_escalation_coastal.das"
     }
   ],
   "watch_files": [

@@ -17,6 +17,8 @@
   "map.archipelago": "Тропический берег",
   "map.city": "Юго-Восточный мегаполис",
   "map.kamchatka": "Долина вулканов",
+  "map.northern_islands": "Северные острова",
+  "map.devRibbon": "DEV",
   "map.unavailable": "Для этой карты нет данных рельефа",
 
   "variant.standard": "Стандартное расположение",
@@ -25,6 +27,8 @@
   "variant.city_mirror": "Юго-Восточный мегаполис — стороны поменяны",
   "variant.kamchatka": "Долина вулканов",
   "variant.kamchatka_mirror": "Долина вулканов — стороны поменяны",
+  "variant.northern_islands": "Северные острова",
+  "variant.northern_islands_mirror": "Северные острова — стороны поменяны",
 
   "scenario.label": "Сценарий",
   "scenario.loading": "Загрузка сценариев…",
