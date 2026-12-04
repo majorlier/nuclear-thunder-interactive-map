@@ -42,7 +42,7 @@ Community-built interactive reference map for War Thunder's Nuclear Escalation e
 
 ## Data updates
 
-The map checks the public [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine) for Nuclear Escalation changes. Updates are prepared for review before they reach the public map.
+Event data comes from the public [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine). Updates are made by running the updater (below) and reviewing the result before it reaches the public map; there is no automatic update job.
 
 The updater follows the mission's imported ship-set files, including the
 per-era files that the shared fleet index imports (1970, 1980 and 2000), as

@@ -32,8 +32,8 @@
 
 ## 数据更新
 
-地图会检查公开的 [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine)
-中与"核升级"相关的变化。更新会先准备好供审阅，通过后才进入公开地图。
+事件数据来自公开的 [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine)。
+更新通过运行下文的更新器并审阅结果后才进入公开地图；不设自动更新任务。
 
 更新器除了任务本身，还会跟随任务导入的舰船配置集文件，包括共享舰队索引为各时代导入的
 文件（1970、1980 和 2000）。这样可以把各时代的舰队区分开，并让每艘舰船落在任务定义的
