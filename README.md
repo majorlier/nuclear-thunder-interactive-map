@@ -13,6 +13,9 @@ Community-built interactive reference map for War Thunder's Nuclear Escalation e
   cover and the topographic layer work), since 2.61 a mirrored mission, and a
   road network of mostly dirt tracks for route previews; its level has no
   usable navigation mesh.
+- **Northern Islands** (marked DEV) is a preview of the map on the 2.62 dev
+  server, extracted from the dev-server datamine and level. It may change
+  before release; the other maps show the live game.
 - Choose a scenario. The selector converts the mission's rank range to BR
   using War Thunder's balance-level scale (`BR = 1 + rank / 3`), with the lower
   bound raised to the event's 8.7 minimum BR (a matchmaking rule that is not

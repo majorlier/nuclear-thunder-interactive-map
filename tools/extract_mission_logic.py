@@ -5,7 +5,7 @@ import os
 import re
 
 from build_map_data import (
-    TemplateRegistry, imported_documents, launcher_spawn_area_name,
+    TemplateRegistry, apply_rank_tables, imported_documents, launcher_spawn_area_name,
     mission_site_category, trigger_objects_exist,
 )
 
@@ -213,7 +213,20 @@ def extract_convoy_compositions(templates_dir):
         return {}
 
     cache = {}
-    eras = ("1970_early", "1970_late", "1980", "2018")
+    # Every era the factory templates define (2.62: 1970 early/mid/late,
+    # 1980 early/mid/full, 2010 and 2018); "_common" bases are not eras.
+    prefixes = ("fuel_factory_", "ammo_factory_", "tank_factory_")
+    era_names = {
+        name[len(prefix):]
+        for name in all_templates
+        for prefix in prefixes
+        if name.startswith(prefix) and not name.endswith("_common")
+    }
+    phase_order = {"early": 0, "mid": 1, "late": 2}
+    eras = sorted(
+        (era for era in era_names if re.fullmatch(r"\d{4}(?:_(?:early|mid|late))?", era)),
+        key=lambda era: (era[:4], phase_order.get(era[5:], 3)),
+    )
     output = {"resource": {}, "armored": {}}
     for era in eras:
         fuel_name = f"fuel_factory_{era}"
@@ -667,6 +680,8 @@ def main():
 
     with open(args.mission, "r", encoding="utf-8") as source:
         mission = json.load(source)
+    mission_documents = load_mission_documents(args.templates_dir)
+    apply_rank_tables(mission, mission_documents)
 
     object_groups = mission.get("units", {}).get("objectGroups", [])
     registry = TemplateRegistry(load_template_documents(
@@ -696,7 +711,7 @@ def main():
     # spawn and move areas stay in the mission, so a launcher whose spawn area
     # this map lacks is never spawned (its trigger checks objectExists). The
     # first definition is kept; the per-era vehicle is in map_data.
-    imported = imported_documents(mission, load_mission_documents(args.templates_dir))
+    imported = imported_documents(mission, mission_documents)
     tank_models = list(mission.get("units", {}).get("tankModels", []))
     mission_unit_names = {unit.get("name") for unit in tank_models}
     for document in imported:
@@ -716,7 +731,9 @@ def main():
     for unit in tank_models:
         name = unit.get("name", "")
         spawn_area_name = launcher_spawn_area_name(name)
-        if not spawn_area_name:
+        # Coastal batteries are placed in map_data; the page has no coastal
+        # spawn/move-area layer yet, and they are not MLRS or TBMs.
+        if not spawn_area_name or "_coastal_battery_" in name:
             continue
         unit_type = "mlrs" if "_mlrs_" in name else "tbm"
 

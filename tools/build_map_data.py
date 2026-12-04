@@ -2,6 +2,7 @@ import argparse
 import glob
 import json
 import os
+import re
 from collections import Counter
 
 
@@ -492,8 +493,18 @@ def mission_spawn_rank_rules(mission, documents, rank):
     return rules
 
 
+COASTAL_BATTERY_MEMBER = re.compile(r"^(t\d+_coastal_battery_\d+)_")
+
+
 def launcher_spawn_area_name(unit_name):
-    """The mission area an MLRS or TBM launcher respawns in, or None."""
+    """The mission area an MLRS, TBM or coastal-battery unit spawns in, or None.
+
+    Since 2.62 coastal anti-ship batteries (launchers and their escorts, e.g.
+    ``t1_coastal_battery_01_asm_02``) share one ``<battery>__spawn`` area.
+    """
+    battery = COASTAL_BATTERY_MEMBER.match(unit_name)
+    if battery:
+        return f"{battery.group(1)}__spawn"
     if "_mlrs_" in unit_name:
         return unit_name.replace("_mlrs_", "_mlrs_spawn_area_")
     if "_tactical_missile_launcher_" in unit_name:
@@ -524,6 +535,64 @@ def trigger_objects_exist(trigger, mission):
         for check in checks
         if isinstance(check, dict) and check.get("type") == "area"
     )
+
+
+RANK_TABLES_DOCUMENT = "ecs_templates_rank_tables"
+
+
+def rank_tables(documents):
+    """The rank tables 2.62 missions point their sites at, by table name.
+
+    ``ecs_templates_rank_tables.blkx`` sits next to the missions but is not
+    imported by them, so it is read from the downloaded inputs by name.
+    """
+    tables = (documents or {}).get(RANK_TABLES_DOCUMENT)
+    if not isinstance(tables, dict):
+        return {}
+    return {
+        name: variants
+        for name, variants in tables.items()
+        if isinstance(variants, dict)
+        and variants
+        and all(
+            isinstance(config, dict) and isinstance(config.get("rankRange"), list)
+            for config in variants.values()
+        )
+    }
+
+
+def apply_rank_tables(mission, documents):
+    """Expand rank-table references in the mission's sites, in place.
+
+    Since 2.62 a site names a table (``nuclear_escalation_sam_site_long_t1``)
+    instead of listing one template per era. Each table entry is a template
+    with a ``rankRange``; the site's own settings for the table (attacker
+    groups, target tags, factory classes) apply to whichever entry is active.
+    Sites that still list templates directly are left unchanged.
+    """
+    tables = rank_tables(documents)
+    if not tables:
+        return mission
+    for site in mission_object_groups(mission):
+        additional = site.get("additionalEcsTemplates")
+        if not isinstance(additional, dict) or not any(key in tables for key in additional):
+            continue
+        expanded = {}
+        for key, value in additional.items():
+            if key not in tables:
+                expanded[key] = value
+                continue
+            site_settings = value if isinstance(value, dict) else {}
+            for template_name, config in tables[key].items():
+                entry = {**site_settings, **config}
+                previous = expanded.get(template_name)
+                if previous is None:
+                    expanded[template_name] = entry
+                else:
+                    previous = previous if isinstance(previous, list) else [previous]
+                    expanded[template_name] = [*previous, entry]
+        site["additionalEcsTemplates"] = expanded
+    return mission
 
 
 def mission_object_groups(mission):
@@ -604,14 +673,21 @@ def discover_presets(mission, documents=None):
         for site in mission_object_groups(mission):
             names, _ = active_templates(site, start)
             active_names.extend(names)
-        names_text = " ".join(active_names).lower()
+        # Name the era after the assembly areas when the mission has them:
+        # other site types use coarser eras (strongpoints only know 1970,
+        # 1980 and 2018), while 2.62 bases split into early/mid/late
+        # 1970 and 1980 plus 2010 and 2018.
+        assembly_names = [name for name in active_names if name.startswith("assembly_area")]
+        names_text = " ".join(assembly_names or active_names).lower()
         year = next(
-            (value for value in ("1970", "1980", "2018") if value in names_text),
+            (value for value in ("1970", "1980", "2010", "2018") if value in names_text),
             None,
         )
         phase = ""
         if "early" in names_text:
             phase = " Early"
+        elif "mid" in names_text:
+            phase = " Mid"
         elif "late" in names_text:
             phase = " Late"
         label = f"{year}{phase}" if year else f"Rank {start}–{end}"
@@ -917,6 +993,7 @@ def main():
     mission_data = load_json(args.mission)
     if not isinstance(mission_data, dict):
         raise SystemExit(f"Invalid mission file: {args.mission}")
+    apply_rank_tables(mission_data, documents)
     presets = discover_presets(mission_data, documents)
     rank_rules_by_rank = {
         preset["rank"]: mission_spawn_rank_rules(mission_data, documents, preset["rank"])
