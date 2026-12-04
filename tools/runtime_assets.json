@@ -27,6 +27,7 @@
     "images/manifest.json",
     "generated/kamchatka_heightmap/kamchatka_topography.webp",
     "generated/kamchatka_heightmap/kamchatka_height_16bit.webp",
-    "generated/kamchatka_heightmap/kamchatka_height_meta.json"
+    "generated/kamchatka_heightmap/kamchatka_height_meta.json",
+    "air_northern_islands_map.png"
   ]
 }

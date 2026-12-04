@@ -10,26 +10,53 @@
       ]
     },
     {
-      "id": "rank-27-30",
-      "label": "1970 Late",
+      "id": "rank-27-27",
+      "label": "1970 Mid",
       "rank": 27,
       "rank_range": [
         27,
+        27
+      ]
+    },
+    {
+      "id": "rank-28-30",
+      "label": "1970 Late",
+      "rank": 28,
+      "rank_range": [
+        28,
         30
       ]
     },
     {
-      "id": "rank-31-36",
-      "label": "1980",
+      "id": "rank-31-33",
+      "label": "1980 Early",
       "rank": 31,
       "rank_range": [
         31,
+        33
+      ]
+    },
+    {
+      "id": "rank-34-34",
+      "label": "1980 Mid",
+      "rank": 34,
+      "rank_range": [
+        34,
+        34
+      ]
+    },
+    {
+      "id": "rank-35-36",
+      "label": "1980",
+      "rank": 35,
+      "rank_range": [
+        35,
         36
       ]
     },
     {
       "id": "rank-37-38",
-      "label": "2018 1",
+      "label": "2010 1",
       "rank": 37,
       "rank_range": [
         37,
@@ -38,7 +65,7 @@
     },
     {
       "id": "rank-39-39",
-      "label": "2018 2",
+      "label": "2010 2",
       "rank": 39,
       "rank_range": [
         39,
@@ -47,7 +74,7 @@
     },
     {
       "id": "rank-40-50",
-      "label": "2018 3",
+      "label": "2018",
       "rank": 40,
       "rank_range": [
         40,
@@ -81,12 +108,12 @@
       "label": "Kamchatka \u2014 swapped locations"
     },
     {
-      "id": "devmap",
-      "label": "Dev map"
+      "id": "northern_islands",
+      "label": "Northern Islands"
     },
     {
-      "id": "devmap_mirror",
-      "label": "Dev map \u2014 swapped locations"
+      "id": "northern_islands_mirror",
+      "label": "Northern Islands \u2014 swapped locations"
     }
   ]
 }

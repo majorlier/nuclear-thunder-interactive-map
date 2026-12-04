@@ -1539,7 +1539,7 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.61.0.42-1"}'>Updated 2.61.0.42-1</span><br><span
+        data-i18n-args='{"version":"2.62.0.21-1"}'>Updated 2.62.0.21-1</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
 </div>
 
@@ -1563,7 +1563,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.61.0.42-1";
+    const APP_VERSION = "2.62.0.21-1";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.
@@ -1770,6 +1770,7 @@
     const KAMCHATKA_MAP_IMAGE = assetUrl("air_kamchatka_map.png");
     const KAMCHATKA_TOPOGRAPHIC_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_topography.webp");
     const KAMCHATKA_TERRAIN_HEIGHT_IMAGE = assetUrl("generated/kamchatka_heightmap/kamchatka_height_16bit.webp");
+    const NORTHERN_ISLANDS_MAP_IMAGE = assetUrl("air_northern_islands_map.png");
     const MAP_DEFINITIONS = {
         archipelago: {
             id: "archipelago",
@@ -1856,33 +1857,26 @@
             mapCoord0: [-65536, -65536],
             mapCoord1: [65536, 65536]
         },
-        // Upcoming dev-server map. Until its datamine, map image and level
-        // data arrive it is a copy of Kamchatka: its own data files
-        // (map_data_devmap*.json, mission_logic_devmap*.json) and Kamchatka's
-        // image, terrain and roads. `dev` puts a DEV ribbon on its button.
-        devmap: {
-            id: "devmap",
-            label: "Dev map",
+        // Northern Islands, on the dev server since 2.62. `dev` puts a DEV
+        // ribbon on its button. Its tactical map, terrain and roads are not
+        // extracted yet: the image is a placeholder and terrain/roads are off.
+        // From air_northern_islands.blkx: a 262 km square like Archipelago,
+        // water_level 0.
+        northern_islands: {
+            id: "northern_islands",
+            label: "Northern Islands",
             dev: true,
-            image: KAMCHATKA_MAP_IMAGE,
-            variants: ["devmap", "devmap_mirror"],
-            defaultVariant: "devmap",
-            mirroredVariant: "devmap_mirror",
+            image: NORTHERN_ISLANDS_MAP_IMAGE,
+            variants: ["northern_islands", "northern_islands_mirror"],
+            defaultVariant: "northern_islands",
+            mirroredVariant: "northern_islands_mirror",
             supportsTeamSwap: true,
-            supportsTerrain: true,
-            terrainImage: KAMCHATKA_TERRAIN_HEIGHT_IMAGE,
-            terrainOverlay: KAMCHATKA_TOPOGRAPHIC_IMAGE,
-            terrainMeta: "generated/kamchatka_heightmap/kamchatka_height_meta.json",
-            terrainEncoding: { format: "rg16", min_m: -71, step_m: 0.25 },
-            terrainDisplayRange: [-70, 4255],
-            waterLevel: -5,
-            supportsRoads: true,
+            supportsTerrain: false,
+            waterLevel: 0,
+            supportsRoads: false,
             supportsNavmesh: false,
-            roadFile: "road_network_kamchatka.json",
-            minorRoadsAreTracks: true,
-            roadJoinIgnoresHeight: true,
-            mapCoord0: [-65536, -65536],
-            mapCoord1: [65536, 65536]
+            mapCoord0: [-131072, -131072],
+            mapCoord1: [131072, 131072]
         }
     };
 
@@ -3711,7 +3705,10 @@
             (
                 siteName.includes("tactical_missile") ||
                 siteName.includes("tbm") ||
-                siteName.includes("mlrs")
+                siteName.includes("mlrs") ||
+                // 2.62 coastal anti-ship batteries (launchers and escorts)
+                // until they get a layer of their own.
+                siteName.includes("coastal_battery")
             )
         ) return "strategic";
         if (siteName.includes("longrange_radar")) return "ewRadars";
@@ -5571,11 +5568,18 @@
         // era lookup depend on the active language.
         const preset = globalPresetData.presets?.find(item => item.id === presetId);
         const label = String(preset?.label || presetId || "").toLowerCase();
-        if (label.includes("1970") && label.includes("early")) return "1970_early";
-        if (label.includes("1970") && label.includes("late")) return "1970_late";
-        if (label.includes("1980")) return "1980";
-        if (label.includes("2018")) return "2018";
-        return null;
+        const year = (label.match(/\b(19\d\d|20\d\d)\b/) || [])[1];
+        if (!year) return null;
+        // "1980 Mid" -> 1980_mid; an era without its own convoy orders
+        // ("2018 2") falls back to the year's orders.
+        const phase = ["early", "mid", "late"].find(value => label.includes(value));
+        const convoys = globalMissionLogic?.convoys || {};
+        const known = new Set([
+            ...Object.keys(convoys.resource || {}),
+            ...Object.keys(convoys.armored || {})
+        ]);
+        const candidates = [phase ? `${year}_${phase}` : null, year].filter(Boolean);
+        return candidates.find(candidate => known.has(candidate)) || candidates[candidates.length - 1];
     }
 
     function convoyEntrySummary(entries) {
@@ -6577,20 +6581,20 @@
             if (!response.ok) throw httpError("mission_logic_kamchatka_mirror.json", response);
             return response.json();
         }),
-        fetch("map_data_devmap.json").then(response => {
-            if (!response.ok) throw httpError("map_data_devmap.json", response);
+        fetch("map_data_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("map_data_northern_islands.json", response);
             return response.json();
         }),
-        fetch("mission_logic_devmap.json").then(response => {
-            if (!response.ok) throw httpError("mission_logic_devmap.json", response);
+        fetch("mission_logic_northern_islands.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_northern_islands.json", response);
             return response.json();
         }),
-        fetch("map_data_devmap_mirror.json").then(response => {
-            if (!response.ok) throw httpError("map_data_devmap_mirror.json", response);
+        fetch("map_data_northern_islands_mirror.json").then(response => {
+            if (!response.ok) throw httpError("map_data_northern_islands_mirror.json", response);
             return response.json();
         }),
-        fetch("mission_logic_devmap_mirror.json").then(response => {
-            if (!response.ok) throw httpError("mission_logic_devmap_mirror.json", response);
+        fetch("mission_logic_northern_islands_mirror.json").then(response => {
+            if (!response.ok) throw httpError("mission_logic_northern_islands_mirror.json", response);
             return response.json();
         }),
         fetch("presets.json").then(response => {
@@ -6632,10 +6636,10 @@
             kamchatkaLogicData,
             kamchatkaMirrorSiteData,
             kamchatkaMirrorLogicData,
-            devmapSiteData,
-            devmapLogicData,
-            devmapMirrorSiteData,
-            devmapMirrorLogicData,
+            northernIslandsSiteData,
+            northernIslandsLogicData,
+            northernIslandsMirrorSiteData,
+            northernIslandsMirrorLogicData,
             presetData,
             unitSpecs,
             unitDisplayNames,
@@ -6651,8 +6655,8 @@
                 city_mirror: cityMirrorSiteData,
                 kamchatka: kamchatkaSiteData,
                 kamchatka_mirror: kamchatkaMirrorSiteData,
-                devmap: devmapSiteData,
-                devmap_mirror: devmapMirrorSiteData
+                northern_islands: northernIslandsSiteData,
+                northern_islands_mirror: northernIslandsMirrorSiteData
             };
             globalMissionLogicVariants = {
                 standard: standardLogicData,
@@ -6661,8 +6665,8 @@
                 city_mirror: cityMirrorLogicData,
                 kamchatka: kamchatkaLogicData,
                 kamchatka_mirror: kamchatkaMirrorLogicData,
-                devmap: devmapLogicData,
-                devmap_mirror: devmapMirrorLogicData
+                northern_islands: northernIslandsLogicData,
+                northern_islands_mirror: northernIslandsMirrorLogicData
             };
             globalPresetData = presetData;
             globalUnitSpecs = unitSpecs;
@@ -6675,8 +6679,7 @@
             globalRoadDataByMap = {
                 archipelago: roadData,
                 city: cityRoadData,
-                kamchatka: kamchatkaRoadData,
-                devmap: kamchatkaRoadData
+                kamchatka: kamchatkaRoadData
             };
             globalNavmeshDataByMap = {
                 city: cityNavmeshData
