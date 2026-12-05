@@ -609,15 +609,15 @@
         "name": "380mm_aster_30_user_cannon",
         "ammo": 8,
         "minimum": 1000.0,
-        "effective_maximum": 100000.0,
-        "physical_maximum": 100000.0,
+        "effective_maximum": 120000.0,
+        "physical_maximum": 120000.0,
         "ai_minimum": 3000.0,
         "ai_maximum": 80000.0,
         "guidance": "radar",
         "reload_seconds": 15.0
       }
     ],
-    "engagement_range": 100000.0,
+    "engagement_range": 120000.0,
     "ai_gun_range": null,
     "ai_attack_max_radius": 80000.0,
     "ai_shell_max_radius": 80000.0,
@@ -3321,7 +3321,7 @@
   },
   "wheeled_vehicles/us_m35a2_awning_ammo_carrier": {
     "unit_class": "wheeled_vehicles/us_m35a2_awning_ammo_carrier",
-    "model": "studebaker_us6_a",
+    "model": "m35a2",
     "unit_type": null,
     "on_radar_as": "wheeled",
     "exp_class": "exp_vehicle",
@@ -3338,7 +3338,7 @@
   },
   "wheeled_vehicles/us_m35a2_fuel_carrier": {
     "unit_class": "wheeled_vehicles/us_m35a2_fuel_carrier",
-    "model": "truck_m978",
+    "model": "m49a2",
     "unit_type": null,
     "on_radar_as": "wheeled",
     "exp_class": "exp_vehicle",
