@@ -6,16 +6,14 @@ Community-built interactive reference map for War Thunder's Nuclear Escalation e
 
 ## Use the map
 
-- Choose **Archipelago**, **South Eastern City** or **Kamchatka** (in-game
+- Choose **Archipelago**, **South Eastern City**, **Kamchatka** or **Northern Islands** (in-game
   "Volcano Valley", added in 2.60) first. Archipelago has the terrain-height
   overlay; City has its own extracted vehicle-road network and navigation mesh
   for route previews. Kamchatka has terrain height (line of sight, threat
   cover and the topographic layer work), since 2.61 a mirrored mission, and a
   road network of mostly dirt tracks for route previews; its level has no
-  usable navigation mesh.
-- **Northern Islands** (marked DEV) is a preview of the map on the 2.62 dev
-  server, extracted from the dev-server datamine and level. It may change
-  before release; the other maps show the live game.
+  usable navigation mesh. Northern Islands (added in 2.62) has terrain height,
+  swapped sides and a dirt-track road network, and no navigation mesh.
 - Choose a scenario. The selector converts the mission's rank range to BR
   using War Thunder's balance-level scale (`BR = 1 + rank / 3`), with the lower
   bound raised to the event's 8.7 minimum BR (a matchmaking rule that is not
@@ -42,7 +40,7 @@ Community-built interactive reference map for War Thunder's Nuclear Escalation e
 
 ## Data updates
 
-The map checks the public [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine) for Nuclear Escalation changes. Updates are prepared for review before they reach the public map.
+Event data comes from the public [War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine). Updates are made by running the updater (below) and reviewing the result before it reaches the public map; there is no automatic update job.
 
 The updater follows the mission's imported ship-set files, including the
 per-era files that the shared fleet index imports (1970, 1980 and 2000), as

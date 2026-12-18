@@ -1539,7 +1539,7 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.61.0.42-2"}'>Updated 2.61.0.42-2</span><br><span
+        data-i18n-args='{"version":"2.63.0.22-1"}'>Updated 2.63.0.22-1</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
 </div>
 
@@ -1563,7 +1563,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.61.0.42-2";
+    const APP_VERSION = "2.63.0.22-1";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.
@@ -1859,15 +1859,13 @@
             mapCoord0: [-65536, -65536],
             mapCoord1: [65536, 65536]
         },
-        // Northern Islands, on the dev server since 2.62. `dev` puts a DEV
-        // ribbon on its button. Terrain and roads come from the dev client's
+        // Northern Islands, added in 2.62. Terrain and roads come from
         // air_northern_islands.bin; its roads are all dirt cart tracks and it
         // has no navigation mesh. From air_northern_islands.blkx: a 262 km
         // square like Archipelago, water_level 0.
         northern_islands: {
             id: "northern_islands",
             label: "Northern Islands",
-            dev: true,
             image: NORTHERN_ISLANDS_MAP_IMAGE,
             variants: ["northern_islands", "northern_islands_mirror"],
             defaultVariant: "northern_islands",
