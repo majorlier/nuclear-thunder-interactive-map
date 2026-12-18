@@ -6,16 +6,14 @@ Community-built interactive reference map for War Thunder's Nuclear Escalation e
 
 ## Use the map
 
-- Choose **Archipelago**, **South Eastern City** or **Kamchatka** (in-game
+- Choose **Archipelago**, **South Eastern City**, **Kamchatka** or **Northern Islands** (in-game
   "Volcano Valley", added in 2.60) first. Archipelago has the terrain-height
   overlay; City has its own extracted vehicle-road network and navigation mesh
   for route previews. Kamchatka has terrain height (line of sight, threat
   cover and the topographic layer work), since 2.61 a mirrored mission, and a
   road network of mostly dirt tracks for route previews; its level has no
-  usable navigation mesh.
-- **Northern Islands** (marked DEV) is a preview of the map on the 2.62 dev
-  server, extracted from the dev-server datamine and level. It may change
-  before release; the other maps show the live game.
+  usable navigation mesh. Northern Islands (added in 2.62) has terrain height,
+  swapped sides and a dirt-track road network, and no navigation mesh.
 - Choose a scenario. The selector converts the mission's rank range to BR
   using War Thunder's balance-level scale (`BR = 1 + rank / 3`), with the lower
   bound raised to the event's 8.7 minimum BR (a matchmaking rule that is not
