@@ -1,16 +1,16 @@
 {
   "repository": "gszabi99/War-Thunder-Datamine",
   "ref": "master",
-  "accepted_commit": "f56393b2abcadebf656d2d25f1c8d5b7095c68f9",
+  "accepted_commit": "0be9a129c6e7d3b730d1abfa9e33c4c6123366f5",
   "sources": [
     {
       "path": "aces.vromfs.bin_u/templates/nuclear_escalation/common.blkx",
-      "sha": "5d5a0f8718b502e73d75d7ec843b18b0af894277",
+      "sha": "990325d3d663f77a27145a5d8e00113eb4dd13a7",
       "used_for_generation": true
     },
     {
       "path": "aces.vromfs.bin_u/templates/nuclear_escalation/airfields.blkx",
-      "sha": "478554586a5279e2f233e1771abc3823bee659ef",
+      "sha": "d9d197bc8e49b8f4ca0e26d22cfe1927075105eb",
       "used_for_generation": true
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "path": "aces.vromfs.bin_u/templates/nuclear_escalation/factory_tank.blkx",
-      "sha": "ffd720e8a1fbd2b4b67e67f06e8c488e8085ecc3",
+      "sha": "a91cf2bd13921d36beaebb0d4de83099111e6a64",
       "used_for_generation": true
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "path": "game.vromfs.bin_u/game/es/nuclear_escalation.das",
-      "sha": "9135ad8ffc8c26c7e3d14acc185308734d0e9c9a",
+      "sha": "299140647b89bad0bfe7bfa3bccbade1637d95ef",
       "used_for_generation": true
     },
     {
@@ -215,12 +215,12 @@
     },
     {
       "path": "lang.vromfs.bin_u/lang/units.csv",
-      "sha": "e4e83ef0e1e0d7c435de20217191b43b0807995b",
+      "sha": "d596cd2e5312518e6646a43ae998934ada47da39",
       "used_for_generation": true
     },
     {
       "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
-      "sha": "0fd197e074f4c3bcc0de0a6e57f2afcb1b78b08e",
+      "sha": "2e4b7214166f38e1312d34e7c7ee6ed84f7f18d1",
       "used_for_generation": true
     },
     {
