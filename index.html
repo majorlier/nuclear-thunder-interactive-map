@@ -1539,7 +1539,7 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.63.0.33-2"}'>Updated 2.63.0.33-2</span><br><span
+        data-i18n-args='{"version":"2.63.0.53-1"}'>Updated 2.63.0.53-1</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
 </div>
 
@@ -1563,7 +1563,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.63.0.33-2";
+    const APP_VERSION = "2.63.0.53-1";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.
@@ -5252,7 +5252,7 @@
         }, null);
     }
 
-    function unitCardHtml(unit, site, count = 1) {
+    function unitCardHtml(unit, site, count = 1, noteHtml = "") {
         const name = String(unit.name || "unit");
         const role = String(unit.role || "vehicle");
         const lifecycle = lifecycleForUnit(unit, site);
@@ -5369,6 +5369,7 @@
                 <div class="vehicle-card-role">${escapeHtml(roleLabel(role))}</div>
                 ${statHtml}
                 ${weaponHtml}
+                ${noteHtml ? `<p class="vehicle-card-weapons">${noteHtml}</p>` : ""}
             </article>
         `;
     }
@@ -6269,6 +6270,38 @@
         });
     }
 
+    function siteCentreDistance(unit, site) {
+        return Math.hypot(
+            unit.world_pos[0] - site.world_pos[0],
+            unit.world_pos[2] - site.world_pos[2]
+        );
+    }
+
+    // The game turns these sites by a random angle. The formation and each
+    // unit's distance from the centre hold; its bearing does not.
+    function randomRotationHtml(unit, site) {
+        if (!site.random_rotation) return "";
+        return escapeHtml(t("unit.randomRotation", {
+            distance: siteCentreDistance(unit, site).toFixed(0)
+        }));
+    }
+
+    function drawRandomRotationArea(site, units) {
+        const radius = Math.max(0, ...units.map(unit => siteCentreDistance(unit, site)));
+        if (!radius) return;
+        const color = teamColor(site.team);
+        const area = L.circle(worldToLatLng(site.world_pos[0], site.world_pos[2]), {
+            radius: worldRadiusToMapRadius(radius),
+            color,
+            fillColor: color,
+            fillOpacity: 0.08,
+            weight: 1.5,
+            dashArray: "6, 5",
+            interactive: false
+        }).addTo((unitGroups[site.team] || unitGroups[1])[operationalCategory(site)]);
+        registerDetailLayer(site.name, area);
+    }
+
     function drawUnit(unit, site) {
         const [x, , z] = unit.world_pos;
         const unitLatLng = worldToLatLng(x, z);
@@ -6347,9 +6380,12 @@
                     <b>${escapeHtml(displayName(name))}</b><br>
                     ${escapeHtml(roleLabel(role))}<br>
                     <small>${escapeHtml(siteDisplayName(site))}</small>
+                    ${site.random_rotation
+                        ? `<br><small>${randomRotationHtml(unit, site)}</small>` : ""}
                 </span>
             </div>
-        `).bindPopup(() => unitCardHtml(unit, site)).addTo(targetGroup);
+        `).bindPopup(() => unitCardHtml(unit, site, 1, randomRotationHtml(unit, site)))
+            .addTo(targetGroup);
         registerDetailLayer(site.name, marker);
         marker.on("click", event => {
             stopLeafletClick(event);
@@ -6442,6 +6478,7 @@
             }
 
             const units = site.units_by_era?.[selectedEra] || [];
+            if (site.random_rotation) drawRandomRotationArea(site, units);
             units.forEach(unit => drawUnit(unit, site));
 
             const buildings = site.buildings_by_era?.[selectedEra] || [];
