@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  Nuclear Thunder Interactive Map
+  Copyright (C) 2026 majorlier and contributors
+  SPDX-License-Identifier: AGPL-3.0-only
+  Original map by majorlier: https://github.com/majorlier/nuclear-thunder-interactive-map
+  The credit shown on the page must be kept (AGPL section 7(b)), see NOTICE.md.
+-->
 <html lang="en">
 <head>
     <title>Nuclear Thunder Interactive Map</title>
@@ -89,6 +96,13 @@
             color: #b8c3d1;
             font-size: 11px;
         }
+
+        .legal-notice {
+            margin: 6px 0 0;
+            color: #b8c3d1;
+            font-size: 11px;
+        }
+        .legal-notice a { color: #90cdf4; }
 
         .drawer-toggle {
             position: absolute;
@@ -1539,8 +1553,12 @@
     </div>
 
     <p class="feedback-contact"><span data-i18n="app.updated"
-        data-i18n-args='{"version":"2.63.0.54-1"}'>Updated 2.63.0.54-1</span><br><span
+        data-i18n-args='{"version":"2.63.0.54-2"}'>Updated 2.63.0.54-2</span><br><span
         data-i18n="app.feedback">Feedback: Discord @majorlier</span></p>
+    <p class="legal-notice"><a href="https://github.com/majorlier/nuclear-thunder-interactive-map" target="_blank" rel="noopener"
+        data-i18n="app.credit">Original map by majorlier</a><br><span>© 2026 majorlier &amp; contributors</span><br><a
+        href="https://github.com/majorlier/nuclear-thunder-interactive-map/blob/main/NOTICE.md" target="_blank" rel="noopener"
+        data-i18n="app.license">AGPL-3.0, no warranty · licence and source</a></p>
 </div>
 
 <aside id="composition-window" class="composition-window">
@@ -1563,7 +1581,7 @@
     // several releases of the same patch (2.61.0.25-1, 2.61.0.25-2, ...).
     // tools/bump_version.py keeps it equal to version.json, which
     // tools/check_frontend.js enforces.
-    const APP_VERSION = "2.63.0.54-1";
+    const APP_VERSION = "2.63.0.54-2";
     // Local data and images are requested with ?v=<release>, so a new release
     // never mixes with files a browser or the host cached from the previous
     // one, and nothing is downloaded again while the release is unchanged.

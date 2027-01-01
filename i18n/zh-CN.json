@@ -5,6 +5,8 @@
   "app.title": "Nuclear Thunder 互动地图",
   "app.updated": "更新于 {version}",
   "app.feedback": "反馈：Discord @majorlier",
+  "app.credit": "原版地图作者：majorlier",
+  "app.license": "AGPL-3.0，不提供担保 · 许可证与源代码",
   "update.available": "地图已更新至 {version}。",
   "update.reload": "重新加载",
   "update.dismiss": "关闭",

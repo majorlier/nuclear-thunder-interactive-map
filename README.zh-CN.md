@@ -217,4 +217,11 @@ AI 只在三者中最小的那个范围内开火，而它往往远小于导弹�
 提取出的单位规格还保留 datamine 的 `type`、`onRadarAs` 和 `expClass` 字段。渲染器会
 优先使用这些 HUD 分类，再退回到基于任务角色/名称的启发式判断。
 
+## 许可证
+
+Copyright (C) 2026 majorlier 及贡献者。代码、界面文本和文档采用
+[GNU Affero 通用公共许可证第 3 版](LICENSE)，并附加一项条款：副本和修改版本必须保留
+可见的“Original map by majorlier”署名，并链接到本仓库。《战争雷霆》的相关素材归
+Gaijin Entertainment 所有，不在许可范围内。详情见 [NOTICE.md](NOTICE.md)（以英文版为准）。
+
 本项目是非官方社区项目，与 Gaijin Entertainment 无关。

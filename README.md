@@ -259,4 +259,13 @@ The extracted unit specs also retain the datamine's `type`, `onRadarAs`, and
 `expClass` fields. The renderer uses those HUD classifications before falling
 back to mission role/name heuristics.
 
+## Licence
+
+Copyright (C) 2026 majorlier and contributors. The code, interface text and
+documentation are under the [GNU Affero General Public License v3.0](LICENSE)
+with one additional term: copies and modified versions must keep a visible
+"Original map by majorlier" credit that links to this repository. Material from
+War Thunder belongs to Gaijin Entertainment and is not covered. See
+[NOTICE.md](NOTICE.md) for the details.
+
 This is an unofficial community project and is not affiliated with Gaijin Entertainment.

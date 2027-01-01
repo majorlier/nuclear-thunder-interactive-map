@@ -5,6 +5,8 @@
   "app.title": "Интерактивная карта «Ядерная эскалация»",
   "app.updated": "Обновлено: {version}",
   "app.feedback": "Обратная связь: Discord @majorlier",
+  "app.credit": "Оригинальная карта: majorlier",
+  "app.license": "AGPL-3.0, без гарантий · лицензия и исходный код",
   "update.available": "Карта обновлена до версии {version}.",
   "update.reload": "Обновить",
   "update.dismiss": "Закрыть",

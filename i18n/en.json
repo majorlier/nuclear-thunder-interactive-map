@@ -5,6 +5,8 @@
   "app.title": "Nuclear Thunder Interactive Map",
   "app.updated": "Updated {version}",
   "app.feedback": "Feedback: Discord @majorlier",
+  "app.credit": "Original map by majorlier",
+  "app.license": "AGPL-3.0, no warranty · licence and source",
   "update.available": "The map was updated to {version}.",
   "update.reload": "Reload",
   "update.dismiss": "Dismiss",
