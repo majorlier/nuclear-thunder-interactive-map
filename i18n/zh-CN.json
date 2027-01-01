@@ -122,6 +122,7 @@
   "unit.spawnArea": "{kind} 随机出生区域",
   "unit.spawnRadius": "半径：{radius} m",
   "unit.spawnMarker": "随机出生区域中心的示意标记",
+  "unit.randomRotation": "阵地随机旋转：与中心距离固定为 {distance} m，方向不定",
   "unit.relocation": "{kind} 转移目的地 {index}",
   "unit.relocationDetail": "AI 驶向中心 · 编辑器区域 {radius} m",
 

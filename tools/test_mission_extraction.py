@@ -3,7 +3,7 @@
 import unittest
 
 from build_map_data import (
-    TemplateRegistry, create_buildings, discover_presets, imported_documents,
+    TemplateRegistry, build_layout, create_buildings, discover_presets, imported_documents,
     launcher_spawn_area_name, lifecycle_for_unit, mission_site_category,
     mission_spawn_rank_rules, ship_with_mission_route, spawned_at_rank,
     trigger_objects_exist, unit_spawn_rank_rules,
@@ -35,6 +35,12 @@ class MissionExtractionTests(unittest.TestCase):
             "tm": matrix(100, 0, 200),
             "additionalEcsTemplates": {"assembly_area_1980": {}},
         }
+
+    def test_random_rotation_flag_is_kept(self):
+        group = {"ecsUnitSpawnPositions": {"launcher": [matrix(10, 0, 20)]}}
+        self.assertNotIn("random_rotation", build_layout(group))
+        group["shouldRandomRotation"] = True
+        self.assertTrue(build_layout(group)["random_rotation"])
 
     def test_assembly_role_does_not_depend_on_mesh(self):
         for model in ["nt_assembly_area_foundation", "nt_assembly_area_nomesh", "future_mesh"]:

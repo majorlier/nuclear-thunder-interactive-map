@@ -95,7 +95,12 @@ def build_layout(data):
 
     if not slots and not runway:
         return None
-    return {"slots": slots, "runway": runway}
+    layout = {"slots": slots, "runway": runway}
+    # The game turns the whole group by a random angle, so slot positions are
+    # only known relative to the site centre.
+    if data.get("shouldRandomRotation") is True:
+        layout["random_rotation"] = True
+    return layout
 
 
 def iter_dict_items(value):
@@ -1116,6 +1121,9 @@ def main():
                     "buildings_by_era": {},
                     "units_by_era": {},
                 }
+
+                if layout.get("random_rotation"):
+                    output_site["random_rotation"] = True
 
                 if layout.get("runway"):
                     runway = layout["runway"]

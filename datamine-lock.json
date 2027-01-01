@@ -1,7 +1,7 @@
 {
   "repository": "gszabi99/War-Thunder-Datamine",
   "ref": "master",
-  "accepted_commit": "0be9a129c6e7d3b730d1abfa9e33c4c6123366f5",
+  "accepted_commit": "705c5cd9c32e4fbcec6be92541a5b43e10c68e20",
   "sources": [
     {
       "path": "aces.vromfs.bin_u/templates/nuclear_escalation/common.blkx",
@@ -120,42 +120,42 @@
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_archipelago_nuclear_escalation_tdm.blkx",
-      "sha": "6a6e86d2ece70fa1f498a55c4ad45f37ab885fbd",
+      "sha": "a9918a209ea8616dcf9fca3e035910c462bef7c1",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_archipelago_mirror_nuclear_escalation_tdm.blkx",
-      "sha": "8d190b299377d20dfda1552cf928a282b5f0b743",
+      "sha": "950be7a8b0be4c20c338f1738222e520f47ba9f8",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_south_eastern_city_nuclear_escalation_tdm.blkx",
-      "sha": "e09995a5d7db4658a435d65e8f94c424bf9b8af3",
+      "sha": "8d15dbd4081c090fb7b7a59100e5c507caec3522",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_south_eastern_city_mirror_nuclear_escalation_tdm.blkx",
-      "sha": "79ce22cd3dbec29d6a746704646b087907debe0c",
+      "sha": "d45c825ee1c73a7845847099a185462e12c203d7",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_kamchatka_nuclear_escalation_tdm.blkx",
-      "sha": "0687eebd961a4830881e1d05f657c851ec3cb97c",
+      "sha": "93e1b2ce532d652301f14fd63c85dcc1345a1682",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/air_kamchatka_mirror_nuclear_escalation_tdm.blkx",
-      "sha": "850773816eadb09e66aa50ebc957b2a18673ed5b",
+      "sha": "8ebff65f75ebcb5f081e498f93db96880c5db464",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/northern_islands_nuclear_escalation_tdm.blkx",
-      "sha": "494a3da001963d8b9157dfe7bc32da4714c5c6a5",
+      "sha": "4ef51a3bdaa66ba5e944b09d97d3e84de747f048",
       "used_for_generation": true
     },
     {
       "path": "mis.vromfs.bin_u/gamedata/missions/cta/planes/nuclear_escalation/northern_islands_mirror_nuclear_escalation_tdm.blkx",
-      "sha": "cd319b5178fa26f23025b42f0e2a17e10395a8d2",
+      "sha": "01fddcc4c00af4c894665d83c9204081175402c3",
       "used_for_generation": true
     },
     {
@@ -215,12 +215,12 @@
     },
     {
       "path": "lang.vromfs.bin_u/lang/units.csv",
-      "sha": "d596cd2e5312518e6646a43ae998934ada47da39",
+      "sha": "5cb0eacab809fc60f897c8258fc9dc029c9f54d9",
       "used_for_generation": true
     },
     {
       "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
-      "sha": "2e4b7214166f38e1312d34e7c7ee6ed84f7f18d1",
+      "sha": "56c1b90519df63cca58c830aad53cde42a84f930",
       "used_for_generation": true
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "path": "aces.vromfs.bin_u/gamedata/objectgroups/dyn_sam_site_wide_arragement.blkx",
-      "sha": "1be81ede8b50c693d80267b7abf3b033b521dbbd",
+      "sha": "91693f261217bb75dc1617417c74c872947f138f",
       "used_for_generation": true
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "path": "aces.vromfs.bin_u/gamedata/objectgroups/nt_fuel_factory_foundation.blkx",
-      "sha": "b6620f8185ab54bc6a82c82bd90005f8185b7b9c",
+      "sha": "ed254f41060cde6734cd5590a548397d005b41eb",
       "used_for_generation": true
     },
     {

@@ -122,6 +122,7 @@
   "unit.spawnArea": "{kind} randomized spawn area",
   "unit.spawnRadius": "Radius: {radius} m",
   "unit.spawnMarker": "Representative marker at randomized spawn-area centre",
+  "unit.randomRotation": "Random site rotation: always {distance} m from the centre, direction varies",
   "unit.relocation": "{kind} relocation destination {index}",
   "unit.relocationDetail": "AI drives to the centre · {radius} m editor area",
 

@@ -252,7 +252,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 30000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 30000.0
   },
   "germ_flakpz_1a2_gepard": {
@@ -563,7 +563,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 30000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 30000.0
   },
   "it_samp_t_fcs": {
@@ -621,7 +621,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 80000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 80000.0
   },
   "jp_type_03_chusam_fcs": {
@@ -679,7 +679,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 80000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 80000.0
   },
   "sw_crotale_ng": {
@@ -885,7 +885,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 40000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 40000.0
   },
   "us_ai_sam_launcher_m192_early": {
@@ -914,7 +914,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 35000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 35000.0
   },
   "us_ai_sam_launcher_m901": {
@@ -943,7 +943,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 160000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 70000.0
   },
   "us_ai_sam_radar_an_mpq_33": {
@@ -1443,7 +1443,7 @@
     "ai_gun_range": 10000.0,
     "ai_attack_max_radius": 56300.0,
     "ai_shell_max_radius": 56300.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 56300.0
   },
   "us_destroyer_cf_adams_class_cf_adams_ec": {
@@ -2147,7 +2147,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 75000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 70000.0
   },
   "ussr_ai_sam_launcher_9a310": {
@@ -2188,7 +2188,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 35000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 35000.0
   },
   "ussr_ai_sam_launcher_9a310m1": {
@@ -2229,7 +2229,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 35000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 35000.0
   },
   "ussr_ai_sam_launcher_s_75": {
@@ -2258,7 +2258,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 60000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 51000.0
   },
   "ussr_ai_sam_radar_5n63s": {
@@ -2759,7 +2759,7 @@
     "ai_gun_range": null,
     "ai_attack_max_radius": 70000.0,
     "ai_shell_max_radius": 80000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 70000.0
   },
   "ussr_destroyer_pr56_bravy_ec": {
@@ -2914,7 +2914,7 @@
     "ai_gun_range": 10000.0,
     "ai_attack_max_radius": 35000.0,
     "ai_shell_max_radius": 35000.0,
-    "ai_target_priority_max_radius": 80000.0,
+    "ai_target_priority_max_radius": 100000.0,
     "ai_engagement_range": 35000.0
   },
   "ussr_mpk_pr_1124_ec": {

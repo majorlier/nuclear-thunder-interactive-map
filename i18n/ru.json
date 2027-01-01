@@ -122,6 +122,7 @@
   "unit.spawnArea": "{kind}: случайная зона появления",
   "unit.spawnRadius": "Радиус: {radius} м",
   "unit.spawnMarker": "Условная отметка в центре случайной зоны появления",
+  "unit.randomRotation": "Случайный поворот позиции: всегда {distance} м от центра, направление меняется",
   "unit.relocation": "{kind}: точка смены позиции {index}",
   "unit.relocationDetail": "ИИ едет к центру · зона редактора {radius} м",
 
